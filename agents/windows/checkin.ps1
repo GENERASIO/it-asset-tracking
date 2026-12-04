@@ -16,7 +16,7 @@ function Write-Log($message) {
 # supaya laptop yang dibawa pulang (Wi-Fi rumah/hotspot) tidak ikut terlacak. Bisa ditimpa lewat
 # config.json ("LocationSsids": ["...", "..."]).
 $DefaultLocationSsids = @(
-    'SUSHI', 'FreeWifi-SUSHI', 'yaygroup_lt1', 'Yaygroup LT2', 'yaygroup', 'TrainingCenter', 'TrainingCenter_Guest'
+    'SUSHI', 'FreeWifi-SUSHI', 'SushiYAY', 'yaygroup_lt1', 'Yaygroup LT2', 'yaygroup', 'TrainingCenter', 'TrainingCenter_Guest'
 )
 
 # Nama Wi-Fi (SSID) yang sedang tersambung, atau $null kalau tidak ada / bukan Wi-Fi.

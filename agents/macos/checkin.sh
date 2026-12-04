@@ -75,7 +75,7 @@ capture_location() {
 
 # Normalnya lokasi hanya dicatat saat tersambung Wi-Fi kantor. Kalau aset ditandai HILANG
 # (diketahui dari respons check-in), lokasi dikirim di fase kedua di bawah walau bukan Wi-Fi kantor.
-DEFAULT_SSIDS="SUSHI|FreeWifi-SUSHI|yaygroup_lt1|Yaygroup LT2|yaygroup|TrainingCenter|TrainingCenter_Guest"
+DEFAULT_SSIDS="SUSHI|FreeWifi-SUSHI|SushiYAY|yaygroup_lt1|Yaygroup LT2|yaygroup|TrainingCenter|TrainingCenter_Guest"
 ALLOWED_SSIDS="${LOCATION_SSIDS:-$DEFAULT_SSIDS}"
 CURRENT_SSID=$(networksetup -getairportnetwork en0 2>/dev/null | sed -n 's/^Current Wi-Fi Network: //p')
 
