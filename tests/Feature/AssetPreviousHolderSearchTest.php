@@ -44,11 +44,36 @@ class AssetPreviousHolderSearchTest extends TestCase
             'handled_by' => $staff->id,
         ]);
 
-        // Cari "Dasep" (bukan pemegang sekarang) harus tetap memunculkan asetnya.
+        // Cari "Dasep" (bukan pemegang sekarang) harus tetap memunculkan asetnya + badge "Ex".
         $this->actingAs($staff)
             ->get(route('assets.index', ['search' => 'Dasep']))
             ->assertOk()
-            ->assertSee('LAI-HO-0001');
+            ->assertSee('LAI-HO-0001')
+            ->assertSee('Ex: Dasep Firmansyah');
+    }
+
+    public function test_cari_pemegang_sekarang_tidak_munculkan_badge_ex(): void
+    {
+        $staff = User::factory()->create(['role' => 'it_staff']);
+        $dasep = User::factory()->create(['name' => 'Dasep Firmansyah']);
+        $ahmad = User::factory()->create(['name' => 'Ahmad Alfiansyah']);
+
+        $asset = $this->asset($ahmad->id);
+        AssetLog::create([
+            'asset_id' => $asset->id,
+            'action' => 'assignment_change',
+            'from_user_id' => $dasep->id,
+            'to_user_id' => $ahmad->id,
+            'status_after' => 'in_use',
+            'handled_by' => $staff->id,
+        ]);
+
+        // Cari pemegang SEKARANG (Ahmad) -> aset muncul tapi tanpa badge "Ex" (dia bukan ex).
+        $this->actingAs($staff)
+            ->get(route('assets.index', ['search' => 'Ahmad']))
+            ->assertOk()
+            ->assertSee('LAI-HO-0001')
+            ->assertDontSee('Ex: Ahmad');
     }
 
     public function test_aset_tanpa_pemegang_itu_tidak_muncul(): void

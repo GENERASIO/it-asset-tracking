@@ -73,6 +73,8 @@ class AssetController extends Controller
             $view = session('assets_view', 'table');
         }
 
+        $search = trim((string) $request->input('search', ''));
+
         $query = $this->filteredAssets($request)->with(['category', 'location', 'assignedUser']);
 
         if ($view === 'table') {
@@ -96,14 +98,57 @@ class AssetController extends Controller
                 ->orderBy($sortColumn, $direction)
                 ->paginate(25)
                 ->withQueryString();
+            $this->attachExHolders($assets->getCollection(), $search);
         } else {
-            $assets = $query->latest()->get()->groupBy('status');
+            $flat = $query->latest()->get();
+            $this->attachExHolders($flat, $search);
+            $assets = $flat->groupBy('status');
         }
 
         $categories = Category::orderBy('name')->get();
         $locations = Location::orderBy('name')->get();
 
         return view('assets.index', compact('assets', 'categories', 'locations', 'view'));
+    }
+
+    /**
+     * Tandai tiap aset dengan nama pemegang SEBELUMNYA yang cocok dengan kata pencarian
+     * (dari riwayat asset_logs), supaya UI bisa kasih penanda "Ex: ..." kenapa aset muncul.
+     * Hanya jalan saat ada pencarian; pemegang saat ini tidak dihitung sebagai "ex".
+     */
+    private function attachExHolders($assets, string $search): void
+    {
+        if ($assets->isEmpty()) {
+            return;
+        }
+
+        if ($search === '') {
+            $assets->each(fn ($asset) => $asset->setAttribute('matched_ex_holders', []));
+            return;
+        }
+
+        $ids = $assets->pluck('id');
+
+        $logs = \App\Models\AssetLog::whereIn('asset_id', $ids)
+            ->where(fn ($q) => $q->whereNotNull('from_user_id')->orWhereNotNull('to_user_id'))
+            ->with(['fromUser:id,name', 'toUser:id,name'])
+            ->get(['id', 'asset_id', 'from_user_id', 'to_user_id']);
+
+        $byAsset = [];
+        foreach ($logs as $log) {
+            foreach ([$log->fromUser, $log->toUser] as $u) {
+                if ($u && stripos($u->name, $search) !== false) {
+                    $byAsset[$log->asset_id][$u->id] = $u->name;
+                }
+            }
+        }
+
+        foreach ($assets as $asset) {
+            $names = $byAsset[$asset->id] ?? [];
+            $current = optional($asset->assignedUser)->name;
+            $names = array_filter($names, fn ($n) => $n !== $current); // buang pemegang sekarang
+            $asset->setAttribute('matched_ex_holders', array_values(array_unique($names)));
+        }
     }
 
     /**
