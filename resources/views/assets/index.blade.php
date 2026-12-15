@@ -59,7 +59,7 @@
                         <input type="text" name="search" x-model="query" @input.debounce.300ms="fetchSuggestions()"
                                @focus="if (results.length) open = true" @keydown.escape="open = false"
                                autocomplete="off"
-                               placeholder="Cari kode, nama, serial, pemegang, atau lokasi..."
+                               placeholder="Cari kode, nama, serial, pemegang (termasuk sebelumnya), atau lokasi..."
                                class="w-full pl-9 border-gray-300 dark:border-gray-600 dark:bg-gray-700 dark:text-white rounded-lg text-sm">
 
                         <div x-show="open && results.length" style="display: none;"

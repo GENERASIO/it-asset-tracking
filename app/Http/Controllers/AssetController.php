@@ -45,7 +45,10 @@ class AssetController extends Controller
                   ->orWhere('serial_number', 'like', '%' . $search . '%')
                   ->orWhereHas('assignedUser', function ($uq) use ($search) {
                       $uq->where('name', 'like', '%' . $search . '%');
-                  });
+                  })
+                  // Pemegang sebelumnya: cocokkan nama dari riwayat (ganti pemegang / check-out / mutasi).
+                  ->orWhereHas('logs.fromUser', fn ($lq) => $lq->where('name', 'like', '%' . $search . '%'))
+                  ->orWhereHas('logs.toUser', fn ($lq) => $lq->where('name', 'like', '%' . $search . '%'));
             })
             ->limit(8)
             ->get(['id', 'asset_code', 'name', 'status'])
@@ -120,7 +123,10 @@ class AssetController extends Controller
                   ->orWhere('assets.brand', 'like', '%' . $search . '%')
                   ->orWhere('assets.model', 'like', '%' . $search . '%')
                   ->orWhereHas('assignedUser', fn ($uq) => $uq->where('name', 'like', '%' . $search . '%'))
-                  ->orWhereHas('location', fn ($lq) => $lq->where('name', 'like', '%' . $search . '%'));
+                  ->orWhereHas('location', fn ($lq) => $lq->where('name', 'like', '%' . $search . '%'))
+                  // Pemegang sebelumnya: cocokkan nama dari riwayat (ganti pemegang / check-out / mutasi).
+                  ->orWhereHas('logs.fromUser', fn ($lq) => $lq->where('name', 'like', '%' . $search . '%'))
+                  ->orWhereHas('logs.toUser', fn ($lq) => $lq->where('name', 'like', '%' . $search . '%'));
             });
         }
 
