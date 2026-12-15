@@ -49,7 +49,8 @@ class AssetPreviousHolderSearchTest extends TestCase
             ->get(route('assets.index', ['search' => 'Dasep']))
             ->assertOk()
             ->assertSee('LAI-HO-0001')
-            ->assertSee('Ex: Dasep Firmansyah');
+            ->assertSee('data-ex-badge', false)
+            ->assertSee('Dasep Firmansyah');
     }
 
     public function test_cari_pemegang_sekarang_tidak_munculkan_badge_ex(): void
@@ -73,7 +74,7 @@ class AssetPreviousHolderSearchTest extends TestCase
             ->get(route('assets.index', ['search' => 'Ahmad']))
             ->assertOk()
             ->assertSee('LAI-HO-0001')
-            ->assertDontSee('Ex: Ahmad');
+            ->assertDontSee('data-ex-badge', false);
     }
 
     public function test_aset_tanpa_pemegang_itu_tidak_muncul(): void

@@ -207,11 +207,7 @@
                                                 @if ($asset->assignedUser)
                                                     <p class="text-xs text-gray-400 mt-1">{{ $asset->assignedUser->name }}</p>
                                                 @endif
-                                                @if (!empty($asset->matched_ex_holders))
-                                                    <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-red-50 text-red-600 dark:bg-red-900/40 dark:text-red-300 text-xs font-medium">
-                                                        ⟳ Ex: {{ implode(', ', $asset->matched_ex_holders) }}
-                                                    </span>
-                                                @endif
+                                                @include('assets.partials.ex-holder-badge', ['asset' => $asset])
                                             </div>
                                         @empty
                                             <p class="text-xs text-gray-400 text-center py-4">Tidak ada aset.</p>
@@ -247,11 +243,7 @@
                                             @if ($asset->assignedUser)
                                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">👤 {{ $asset->assignedUser->name }}</p>
                                             @endif
-                                            @if (!empty($asset->matched_ex_holders))
-                                                <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-red-50 text-red-600 dark:bg-red-900/40 dark:text-red-300 text-xs font-medium">
-                                                    ⟳ Ex: {{ implode(', ', $asset->matched_ex_holders) }}
-                                                </span>
-                                            @endif
+                                            @include('assets.partials.ex-holder-badge', ['asset' => $asset])
                                         </a>
                                         @if ($asset->photo)
                                             <img src="{{ asset('uploads/assets/' . $asset->photo) }}" class="w-12 h-12 object-cover rounded-lg border shrink-0">
@@ -354,12 +346,8 @@
                                                 </span>
                                             </td>
                                             <td class="px-4 py-3 text-gray-900 dark:text-white">
-                                                {{ $asset->name }}
-                                                @if (!empty($asset->matched_ex_holders))
-                                                    <span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-red-50 text-red-600 dark:bg-red-900/40 dark:text-red-300 text-xs font-medium">
-                                                        ⟳ Ex: {{ implode(', ', $asset->matched_ex_holders) }}
-                                                    </span>
-                                                @endif
+                                                <span class="whitespace-nowrap">{{ $asset->name }}</span>
+                                                @include('assets.partials.ex-holder-badge', ['asset' => $asset])
                                             </td>
                                             <td class="px-4 py-3 text-gray-900 dark:text-white hidden md:table-cell">{{ $asset->category->name ?? '-' }}</td>
                                             <td class="px-4 py-3 text-gray-900 dark:text-white hidden lg:table-cell">{{ $asset->location->name ?? '-' }}</td>
