@@ -10,17 +10,17 @@ on:
 
 jobs:
   tests:
-    name: Tes (PHP 8.2)
+    name: Tes (PHP 8.3)
     runs-on: ubuntu-latest
 
     steps:
       - name: Ambil kode
         uses: actions/checkout@v4
 
-      - name: Siapkan PHP 8.2
+      - name: Siapkan PHP 8.3
         uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.2'
+          php-version: '8.3'
           # sqlite3/pdo_sqlite -> DB tes in-memory; zip -> export Excel; gd -> cek tanda tangan BAST.
           extensions: mbstring, pdo_sqlite, sqlite3, zip, gd, bcmath, intl, fileinfo
           coverage: none

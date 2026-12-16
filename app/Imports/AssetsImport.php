@@ -13,7 +13,7 @@ use Maatwebsite\Excel\Concerns\WithHeadingRow;
 
 class AssetsImport implements ToCollection, WithHeadingRow
 {
-    public function collection(Collection $rows)
+    public function collection(Collection $rows): void
     {
         foreach ($rows as $row) {
             $name = trim((string) ($row['nama'] ?? ''));
