@@ -6,6 +6,28 @@ window.addEventListener('DOMContentLoaded', () => {
 
     const csrfToken = document.querySelector('meta[name="csrf-token"]').content;
 
+    // Hitung ulang badge angka & placeholder "Tidak ada aset." satu kolom
+    // berdasarkan jumlah kartu yang benar-benar ada di DOM saat ini.
+    const refreshColumnCount = (columnEl) => {
+        if (! columnEl) return;
+        const body = columnEl.querySelector('.board-column-body');
+        if (! body) return;
+
+        const count = body.querySelectorAll('.asset-card').length;
+        const badge = columnEl.querySelector('.board-count');
+        if (badge) badge.textContent = count;
+
+        let empty = body.querySelector('.board-empty');
+        if (count === 0 && ! empty) {
+            empty = document.createElement('p');
+            empty.className = 'board-empty text-xs text-gray-400 text-center py-4';
+            empty.textContent = 'Tidak ada aset.';
+            body.appendChild(empty);
+        } else if (count > 0 && empty) {
+            empty.remove();
+        }
+    };
+
     columns.forEach((column) => {
         Sortable.create(column, {
             group: 'assets',
@@ -39,14 +61,19 @@ window.addEventListener('DOMContentLoaded', () => {
                 });
 
                 const card = event.item;
-                const newStatus = event.to.closest('.board-column')?.dataset.status;
-                const oldStatus = event.from.closest('.board-column')?.dataset.status;
+                const toColumn = event.to.closest('.board-column');
+                const fromColumn = event.from.closest('.board-column');
+                const newStatus = toColumn?.dataset.status;
+                const oldStatus = fromColumn?.dataset.status;
 
                 if (! newStatus || newStatus === oldStatus) return;
 
                 const assetId = card.dataset.assetId;
 
-                console.log(card.dataset);
+                // Update badge angka kolom asal & tujuan langsung (tanpa perlu reload).
+                // Kalau nanti simpan ke server gagal, halaman di-reload (lihat catch) → angka kembali benar.
+                refreshColumnCount(fromColumn);
+                refreshColumnCount(toColumn);
 
                 fetch(`/assets/${assetId}/update-status`, {
                     method: 'PATCH',

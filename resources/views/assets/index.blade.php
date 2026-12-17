@@ -174,7 +174,7 @@
                                 <div class="board-column flex-1 min-w-[78vw] sm:min-w-[10rem] snap-start flex flex-col bg-gray-50 dark:bg-gray-900/50 rounded-lg p-2.5 transition-colors duration-200" data-status="{{ $key }}">
                                     <div class="flex items-center justify-between mb-2.5 px-3 {{ $meta['header'] }} dark:bg-gray-800 rounded-lg py-2">
                                         <span class="font-semibold text-sm {{ $meta['text'] }}">{{ $meta['label'] }}</span>
-                                        <span class="text-xs px-2 py-0.5 rounded-full {{ $meta['badge'] }}">{{ $columnAssets->count() }}</span>
+                                        <span class="board-count text-xs px-2 py-0.5 rounded-full {{ $meta['badge'] }}">{{ $columnAssets->count() }}</span>
                                     </div>
 
                                     {{-- Tiap kolom scroll sendiri, supaya kolom berisi ratusan aset tidak bikin halaman sangat panjang. --}}
@@ -210,7 +210,7 @@
                                                 @include('assets.partials.ex-holder-badge', ['asset' => $asset])
                                             </div>
                                         @empty
-                                            <p class="text-xs text-gray-400 text-center py-4">Tidak ada aset.</p>
+                                            <p class="board-empty text-xs text-gray-400 text-center py-4">Tidak ada aset.</p>
                                         @endforelse
                                     </div>
                                 </div>
